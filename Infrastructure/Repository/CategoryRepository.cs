@@ -1,5 +1,6 @@
 using System.Xml.Serialization;
 using Dapper;
+using Domain.Filters;
 using Domain.Models;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -28,18 +29,18 @@ public class CategoryRepository(DataBase dataBase) : ICategoryRepository
         return res > 0;
     }
 
-    public async Task<int> GetAmountOfCategories()
+    public async Task<int> GetAmountOfCategories(CategoryFilter categoryFilter)
     {
         return await data.Categories.CountAsync();
     }
 
 
-    public async Task<List<Category>> GetCategories()
+    public async Task<List<Category>> GetCategories(CategoryFilter categoryFilter)
     {
         return await data.Categories.ToListAsync();
     }
 
-    public async Task<Category> GetCategory(int id)
+    public async Task<Category> GetCategory(CategoryFilter categoryFilter, int id)
     {
         var res = await data.Categories.FirstOrDefaultAsync(x => x.Id == id);
         return res??new();

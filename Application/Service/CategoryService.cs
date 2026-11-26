@@ -3,6 +3,7 @@ using System.Reflection.Metadata.Ecma335;
 using Application.DTOs.Category;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Infrastructure.Data;
 using Infrastructure.Repository;
@@ -33,16 +34,16 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not Deleted !", false);
     }
 
-    public async Task<ApiResponse<int>> GetAmountOfCategories()
+    public async Task<ApiResponse<int>> GetAmountOfCategories(CategoryFilter? categoryFilter)
     {
-        var conn = await repository.GetAmountOfCategories();
+        var conn = await repository.GetAmountOfCategories(categoryFilter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Amount category", conn);
     }
 
 
-    public async Task<ApiResponse<List<CategoryResponseDto>>> GetCategories()
+    public async Task<ApiResponse<List<CategoryResponseDto>>> GetCategories(CategoryFilter? categoryFilter)
     {
-        var cate = await repository.GetCategories();
+        var cate = await repository.GetCategories(categoryFilter);
         var category = cate.Select(s => new CategoryResponseDto
         {
             Id = s.Id,
@@ -51,9 +52,9 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         return new ApiResponse<List<CategoryResponseDto>>(HttpStatusCode.OK, "List of Category", category);
     }
 
-    public async Task<ApiResponse<CategoryResponseDto>> GetCategory(int id)
+    public async Task<ApiResponse<CategoryResponseDto>> GetCategory(CategoryFilter? categoryFilter, int id)
     {
-        var conn = await repository.GetCategory(id);
+        var conn = await repository.GetCategory(categoryFilter, id);
         var category = new CategoryResponseDto
         {
             Id = id,

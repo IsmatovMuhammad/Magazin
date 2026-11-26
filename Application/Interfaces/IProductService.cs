@@ -1,5 +1,6 @@
 using Application.DTOs.Product;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -10,13 +11,13 @@ public interface IProductService
     Task<ApiResponse<bool>> AddProductAsync(ProductCreateDto product);
     Task<ApiResponse<bool>> DeleteProductAsync(int id);
     Task<ApiResponse<bool>> UpdateProductAsync(int id, ProductUpdateDto product);
-    Task<ApiResponse<ProductResponseDto>> GetProductAsync(int id);
-    Task<ApiResponse<List<ProductResponseDto>>> GetProducts();
-    Task<ApiResponse<List<ProductResponseDto>>> GetProductByCategory(string name);
-    Task<ApiResponse<decimal>> GetAmountOfProducts();
-    Task<ApiResponse<bool>> GetAmountOfPtoductsByCategory(string name);
-    Task<ApiResponse<bool>> GetMinPriceOfProductByCategory(string name);
-    Task<ApiResponse<bool>> GetMaxPriceOfProductByCategory(string name);
-    Task<ApiResponse<bool>> GetAveragePriceOfProductbyCategory(string name);
-    Task<ApiResponse<decimal>> GetTotalPriceOfProducts();
+    Task<ApiResponse<ProductResponseDto>> GetProductAsync(ProductFilter productFilter, int id);
+    Task<ApiResponse<List<ProductResponseDto>>> GetProducts(ProductFilter? productFilter);
+    Task<ApiResponse<List<ProductResponseDto>>> GetProductByCategory(ProductFilter? productFilter, string name);
+    Task<ApiResponse<decimal>> GetAmountOfProducts(ProductFilter? productFilter);
+    Task<ApiResponse<bool>> GetAmountOfPtoductsByCategory(ProductFilter? productFilter, string name);
+    Task<ApiResponse<bool>> GetMinPriceOfProductByCategory(ProductFilter? productFilter, string name);
+    Task<ApiResponse<bool>> GetMaxPriceOfProductByCategory(ProductFilter? productFilter, string name);
+    Task<ApiResponse<bool>> GetAveragePriceOfProductbyCategory(ProductFilter? productFilter, string name);
+    Task<ApiResponse<decimal>> GetTotalPriceOfProducts(ProductFilter? productFilter);
 }

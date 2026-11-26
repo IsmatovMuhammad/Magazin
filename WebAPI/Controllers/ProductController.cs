@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Application.DTOs.Product;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Query.Internal;
@@ -20,9 +21,9 @@ public class ProductController(
     private ILogger<ProductController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<ProductResponseDto>>> GetProducts()
+    public async Task<ApiResponse<List<ProductResponseDto>>> GetProducts(ProductFilter? productFilter)
     {
-        return await service.GetProducts();
+        return await service.GetProducts(productFilter);
     }
 
     [HttpPost]
@@ -44,50 +45,50 @@ public class ProductController(
     }
 
     [HttpGet("{id:int}")] 
-    public async Task<ApiResponse<ProductResponseDto>> GetProduct(int id)
+    public async Task<ApiResponse<ProductResponseDto>> GetProduct(ProductFilter? productFilter, int id)
     {
-        return await service.GetProductAsync(id);
+        return await service.GetProductAsync(productFilter, id);
     }
 
     [HttpGet("name")]
-    public async Task<ApiResponse<List<ProductResponseDto>>> GetProductByCategory(string name)
+    public async Task<ApiResponse<List<ProductResponseDto>>> GetProductByCategory(ProductFilter? productFilter, string name)
     {
-        return await service.GetProductByCategory(name);
+        return await service.GetProductByCategory(productFilter, name);
     }
 
     [HttpGet("Amount product")]
-    public async Task<ApiResponse<decimal>> GetAmountOfProducts()
+    public async Task<ApiResponse<decimal>> GetAmountOfProducts(ProductFilter? productFilter)
     {
-        return await service.GetAmountOfProducts();
+        return await service.GetAmountOfProducts(productFilter);
     }
 
     [HttpGet("Amount product by category")]
-    public async Task<ApiResponse<bool>> GetAmountOfPtoductsByCategory(string name)
+    public async Task<ApiResponse<bool>> GetAmountOfPtoductsByCategory(ProductFilter? productFilter, string name)
     {
-        return await service.GetAmountOfPtoductsByCategory(name);
+        return await service.GetAmountOfPtoductsByCategory(productFilter, name);
     }
 
     [HttpGet("Min price product by category")]
-    public async Task<ApiResponse<bool>> GetMinPriceOfProductByCategory(string name)
+    public async Task<ApiResponse<bool>> GetMinPriceOfProductByCategory(ProductFilter? productFilter, string name)
     {
-        return await service.GetMinPriceOfProductByCategory(name);
+        return await service.GetMinPriceOfProductByCategory(productFilter, name);
     }
 
     [HttpGet("MaxPrice product category")]
-    public async Task<ApiResponse<bool>> GetMaxPriceOfProductByCategory(string name)
+    public async Task<ApiResponse<bool>> GetMaxPriceOfProductByCategory(ProductFilter? productFilter, string name)
     {
-        return await service.GetMaxPriceOfProductByCategory(name);
+        return await service.GetMaxPriceOfProductByCategory(productFilter, name);
     }
 
     [HttpGet("Average price product by category")]
-    public async Task<ApiResponse<bool>> GetAveragePriceOfProductbyCategory(string name)
+    public async Task<ApiResponse<bool>> GetAveragePriceOfProductbyCategory(ProductFilter? productFilter, string name)
     {
-        return await service.GetAveragePriceOfProductbyCategory(name);
+        return await service.GetAveragePriceOfProductbyCategory(productFilter, name);
     }
 
     [HttpGet("Total price product")]
-    public async Task<ApiResponse<decimal>> GetTotalPriceOfProducts()
+    public async Task<ApiResponse<decimal>> GetTotalPriceOfProducts(ProductFilter? productFilter)
     {
-        return await service.GetTotalPriceOfProducts();
+        return await service.GetTotalPriceOfProducts(productFilter);
     }
 }

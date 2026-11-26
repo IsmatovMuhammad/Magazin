@@ -4,6 +4,7 @@ using System.Security.Cryptography.X509Certificates;
 using Application.DTOs.Product;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -34,48 +35,48 @@ public class ProductsService(IProductsRepository productsRepository) : IProductS
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not Deleted !", conn);
     }
 
-    public async Task<ApiResponse<decimal>> GetAmountOfProducts()
+    public async Task<ApiResponse<decimal>> GetAmountOfProducts(ProductFilter? productFilter)
     {
-        var conn = await repository.GetAmountOfProducts();
+        var conn = await repository.GetAmountOfProducts(productFilter);
         return new ApiResponse<decimal>(HttpStatusCode.OK, "Amount proucts", conn);
     }
 
-    public async Task<ApiResponse<bool>> GetAmountOfPtoductsByCategory(string name)
+    public async Task<ApiResponse<bool>> GetAmountOfPtoductsByCategory(ProductFilter? productFilter, string name)
     {
-        var conn = await repository.GetAmountOfPtoductsByCategory(name);
+        var conn = await repository.GetAmountOfPtoductsByCategory(productFilter, name);
         return conn == true
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Amount product by category", conn)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Amount not found");
     }
 
-    public async Task<ApiResponse<bool>> GetAveragePriceOfProductbyCategory(string name)
+    public async Task<ApiResponse<bool>> GetAveragePriceOfProductbyCategory(ProductFilter? productFilter, string name)
     {
-        var res = await repository.GetAveragePriceOfProductbyCategory(name);
+        var res = await repository.GetAveragePriceOfProductbyCategory(productFilter, name);
         return res == true
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Average price product by category", res)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not found");
     }
 
-    public async Task<ApiResponse<bool>> GetMaxPriceOfProductByCategory(string name)
+    public async Task<ApiResponse<bool>> GetMaxPriceOfProductByCategory(ProductFilter? productFilter, string name)
     {
-        var res = await repository.GetMaxPriceOfProductByCategory(name);
+        var res = await repository.GetMaxPriceOfProductByCategory(productFilter, name);
         return res == true
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Max price product by category", res)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not found");
     }
 
-    public async Task<ApiResponse<bool>> GetMinPriceOfProductByCategory(string name)
+    public async Task<ApiResponse<bool>> GetMinPriceOfProductByCategory(ProductFilter? productFilter, string name)
     {
-        var res = await repository.GetMinPriceOfProductByCategory(name);
+        var res = await repository.GetMinPriceOfProductByCategory(productFilter, name);
         return res == true
         ? new ApiResponse<bool>(HttpStatusCode.OK, "Min price product by category", res)
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not found");
     }
 
 
-    public async Task<ApiResponse<ProductResponseDto>> GetProductAsync(int id)
+    public async Task<ApiResponse<ProductResponseDto>> GetProductAsync(ProductFilter? productFilter, int id)
     {
-        var product = await repository.GetProductAsync(id);
+        var product = await repository.GetProductAsync(productFilter, id);
         var p = new ProductResponseDto
         {
             Id = product.Id,
@@ -86,9 +87,9 @@ public class ProductsService(IProductsRepository productsRepository) : IProductS
         return new ApiResponse<ProductResponseDto>(HttpStatusCode.OK, "Product by id. ", p);
     }
 
-    public async Task<ApiResponse<List<ProductResponseDto>>> GetProductByCategory(string name)
+    public async Task<ApiResponse<List<ProductResponseDto>>> GetProductByCategory(ProductFilter? productFilter, string name)
     {
-        var con = await repository.GetProductByCategory(name);
+        var con = await repository.GetProductByCategory(productFilter, name);
         var pr = con.Select(s => new ProductResponseDto
         {
             Id = s.Id,
@@ -99,9 +100,9 @@ public class ProductsService(IProductsRepository productsRepository) : IProductS
         return new ApiResponse<List<ProductResponseDto>>(HttpStatusCode.OK, "List product by category. ", pr);
     }
 
-    public async Task<ApiResponse<List<ProductResponseDto>>> GetProducts()
+    public async Task<ApiResponse<List<ProductResponseDto>>> GetProducts(ProductFilter? productFilter)
     {
-        var conn = await repository.GetProducts();
+        var conn = await repository.GetProducts(productFilter);
         var product = conn.Select(s => new ProductResponseDto
         {
             Id = s.Id,
@@ -112,9 +113,10 @@ public class ProductsService(IProductsRepository productsRepository) : IProductS
         return new ApiResponse<List<ProductResponseDto>>(HttpStatusCode.OK, "List of Product. ", product);
     }
 
-    public async Task<ApiResponse<decimal>> GetTotalPriceOfProducts()
+
+    public async Task<ApiResponse<decimal>> GetTotalPriceOfProducts(ProductFilter? productFilter)
     {
-        var res = await repository.GetTotalPriceOfProducts();
+        var res = await repository.GetTotalPriceOfProducts(productFilter);
         return new ApiResponse<decimal>(HttpStatusCode.OK, "total price product", res);
     }
 

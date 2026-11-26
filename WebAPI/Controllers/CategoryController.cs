@@ -2,6 +2,7 @@ using System.Formats.Asn1;
 using Application.DTOs.Category;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,9 +20,9 @@ public class CategoryController(
     private ILogger<CategoryController> _logger = logger;
     
     [HttpGet]
-    public async Task<ApiResponse<List<CategoryResponseDto>>> GetCategories()
+    public async Task<ApiResponse<List<CategoryResponseDto>>> GetCategories(CategoryFilter categoryFilter)
     {
-        return await service.GetCategories();
+        return await service.GetCategories(categoryFilter);
     }
 
     [HttpPost]
@@ -43,14 +44,14 @@ public class CategoryController(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<CategoryResponseDto>> GetCategory(int id)
+    public async Task<ApiResponse<CategoryResponseDto>> GetCategory(CategoryFilter categoryFilter, int id)
     {
-        return await service.GetCategory(id);
+        return await service.GetCategory(categoryFilter, id);
     }
 
     [HttpGet("Amount Category")]
-    public async Task<ApiResponse<int>> GetAmountOfCategories()
+    public async Task<ApiResponse<int>> GetAmountOfCategories(CategoryFilter categoryFilter)
     {
-        return await service.GetAmountOfCategories();
+        return await service.GetAmountOfCategories(categoryFilter);
     }
 }
