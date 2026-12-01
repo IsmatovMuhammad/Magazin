@@ -8,13 +8,13 @@ public interface IProductsRepository
     Task<bool> AddProductAsync(Product product);
     Task<bool> DeleteProductAsync(int id);
     Task<bool> UpdateProductAsync(Product product);
-    Task<Product> GetProductAsync(ProductFilter productFilter, int id);
-    Task<List<Product>> GetProducts(ProductFilter productFilter);
-    Task<List<Product>> GetProductByCategory(ProductFilter productFilter, string name);
+    Task<Product?> GetProductAsync(ProductFilter productFilter, int id);
+    Task<(List<Product> products, int TotalRecords)> GetProducts(ProductFilter productFilter);
+    Task<(List<Product> products, int TotalRecords)> GetProductByCategory(ProductFilter productFilter, string name);
     Task<decimal> GetAmountOfProducts(ProductFilter productFilter);
-    Task<bool> GetAmountOfPtoductsByCategory(ProductFilter productFilter, string name);
-    Task<bool> GetMinPriceOfProductByCategory(ProductFilter productFilter, string name);
-    Task<bool> GetMaxPriceOfProductByCategory(ProductFilter productFilter, string name);
-    Task<bool> GetAveragePriceOfProductbyCategory(ProductFilter productFilter, string name);
+    Task<decimal> GetAmountOfPtoductsByCategory(ProductFilter productFilter, string name);
+    Task<decimal> GetMinPriceOfProductByCategory(ProductFilter productFilter, string name);
+    Task<decimal> GetMaxPriceOfProductByCategory(ProductFilter productFilter, string name);
+    Task<decimal> GetAveragePriceOfProductbyCategory(ProductFilter productFilter, string name);
     Task<decimal> GetTotalPriceOfProducts(ProductFilter productFilter);
 }

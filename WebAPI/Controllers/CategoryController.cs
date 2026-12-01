@@ -20,7 +20,7 @@ public class CategoryController(
     private ILogger<CategoryController> _logger = logger;
     
     [HttpGet]
-    public async Task<ApiResponse<List<CategoryResponseDto>>> GetCategories(CategoryFilter categoryFilter)
+    public async Task<ApiResponse<List<CategoryResponseDto>>> GetCategories([FromQuery] CategoryFilter categoryFilter)
     {
         return await service.GetCategories(categoryFilter);
     }
@@ -44,13 +44,13 @@ public class CategoryController(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<CategoryResponseDto>> GetCategory(CategoryFilter categoryFilter, int id)
+    public async Task<ApiResponse<CategoryResponseDto>> GetCategory([FromQuery] CategoryFilter? categoryFilter, int id)
     {
         return await service.GetCategory(categoryFilter, id);
     }
 
     [HttpGet("Amount Category")]
-    public async Task<ApiResponse<int>> GetAmountOfCategories(CategoryFilter categoryFilter)
+    public async Task<ApiResponse<int>> GetAmountOfCategories([FromQuery] CategoryFilter? categoryFilter)
     {
         return await service.GetAmountOfCategories(categoryFilter);
     }

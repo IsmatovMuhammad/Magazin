@@ -1,9 +1,11 @@
+using System.Data.Common;
 using System.Xml.Serialization;
 using Dapper;
 using Domain.Filters;
 using Domain.Models;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Npgsql;
 
 namespace Infrastructure.Repository;
@@ -35,15 +37,27 @@ public class CategoryRepository(DataBase dataBase) : ICategoryRepository
     }
 
 
-    public async Task<List<Category>> GetCategories(CategoryFilter categoryFilter)
+    public async Task<(List<Category> Categories, int TotalRecords)> GetCategories(CategoryFilter categoryFilter)
     {
-        return await data.Categories.ToListAsync();
+        IQueryable<Category> categories = data.Categories.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(categoryFilter.Name))
+        {
+            var name = categoryFilter.Name.Trim().ToLower();
+            categories = categories.Where(x => x.Name.ToLower().Contains(name));
+        }
+
+        var totalRecords = await categories.CountAsync();
+        var offset  = ((long)categoryFilter.Page - 1) * categoryFilter.PageSize;
+
+        var pageCategory = await categories.OrderBy(x => x.Id).Skip((int)offset)
+        .Take(categoryFilter.PageSize).ToListAsync();
+
+        return (pageCategory, totalRecords);
     }
 
-    public async Task<Category> GetCategory(CategoryFilter categoryFilter, int id)
+    public async Task<Category?> GetCategory(CategoryFilter categoryFilter, int id)
     {
-        var res = await data.Categories.FirstOrDefaultAsync(x => x.Id == id);
-        return res??new();
+        return await data.Categories.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
     }
 
     public async Task<bool> UpdateCategory(Category category)

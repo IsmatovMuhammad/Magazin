@@ -12,6 +12,6 @@ public interface ICategoryService
     Task<ApiResponse<bool>> DeleteCategory(int id);
     Task<ApiResponse<bool>> UpdateCategory(int id, CategoryUpdateDto category);
     Task<ApiResponse<CategoryResponseDto>> GetCategory(CategoryFilter? categoryFilter, int id);
-    Task<ApiResponse<List<CategoryResponseDto>>> GetCategories(CategoryFilter? categoryFilter);
+    Task<PagedResult<List<CategoryResponseDto>>> GetCategories(CategoryFilter? categoryFilter);
     Task<ApiResponse<int>> GetAmountOfCategories(CategoryFilter? categoryFilter);
 }
